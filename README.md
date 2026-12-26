@@ -73,5 +73,5 @@ world and stop cleanly. Client testing is in progress.
 **Estecka** is the sole creator of these mods (contributor: Andrew
 Grant), licence **EUPL-1.2** (see `LICENSE`). This branch only ports
 them to Minecraft 26.3 and merges them into one mod; port and merge
-by Gamma5O and Frizz AI, 2026-12-26, based on Invariable Paintings
+by Gamma5oo and Frizz AI, 2026-12-26, based on Invariable Paintings
 commit `eaa26cc` and Collector's Stockbook commit `07db56b`.
