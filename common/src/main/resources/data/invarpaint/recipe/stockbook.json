@@ -1,0 +1,16 @@
+{
+	"replace": true,
+	"category": "misc",
+	"type": "minecraft:crafting_shaped",
+	"key": {
+		"~": "minecraft:leather",
+		"#": "minecraft:painting"
+	},
+	"pattern": [
+		"~~~",
+		"###",
+		"~~~"
+	],
+	"result": { "id": "invarpaint:stockbook" },
+	"show_notification": true
+}

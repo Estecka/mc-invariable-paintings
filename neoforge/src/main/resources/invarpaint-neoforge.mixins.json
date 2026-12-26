@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "fr.estecka.invarpaint.neoforge.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"PickItemMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

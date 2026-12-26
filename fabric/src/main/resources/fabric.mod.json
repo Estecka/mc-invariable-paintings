@@ -1,0 +1,59 @@
+{
+	"schemaVersion": 1,
+	"id": "${mod_id}",
+	"version": "${version}",
+	"provides": [
+		"invariablepaintings",
+		"invarpaint-stockbook"
+	],
+	"name": "Invariable Paintings",
+	"description": "Turns paintings into collectibles. They are harder to obtain, and remember which variant they are when dropped. Includes the Collector's Stockbook.",
+	"authors": [
+		"Estecka"
+	],
+	"contributors": [
+		"Andrew Grant"
+	],
+	"contact": {
+		"homepage": "https://modrinth.com/mod/invariable-paintings",
+		"issues": "https://github.com/Estecka/mc-invariable-paintings/issues",
+		"sources": "https://github.com/Estecka/mc-invariable-paintings"
+	},
+	"license": "EUPL-1.2",
+	"icon": "assets/invarpaint/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"fr.estecka.invarpaint.fabric.InvarpaintFabric"
+		],
+		"client": [
+			"fr.estecka.invarpaint.fabric.client.InvarpaintFabricClient"
+		]
+	},
+	"mixins": [
+		"invarpaint-core.mixins.json",
+		"invarpaint-stockbook.mixins.json",
+		{
+			"environment": "client",
+			"config": "invarpaint-tooltip.mixins.json"
+		},
+		{
+			"environment": "client",
+			"config": "invarpaint-pick.mixins.json"
+		},
+		{
+			"environment": "client",
+			"config": "invarpaint-stockbook.client.mixins.json"
+		}
+	],
+	"depends": {
+		"minecraft": "~26.3",
+		"fabricloader": ">=0.20.1",
+		"fabric-api": "*",
+		"java": ">=25"
+	},
+	"recommends": {
+		"patched": ">=7"
+	},
+	"accessWidener": "invarpaint.accesswidener"
+}

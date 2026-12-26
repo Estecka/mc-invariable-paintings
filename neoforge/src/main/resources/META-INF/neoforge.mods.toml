@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[3,)"
+license="EUPL-1.2"
+[[mods]]
+modId="invarpaint"
+version="4.0.4"
+displayName="Invariable Paintings"
+authors="Estecka"
+credits="Andrew Grant"
+description="Turns paintings into collectibles. They are harder to obtain, and remember which variant they are when dropped. Includes the Collector's Stockbook."
+logoFile="assets/invarpaint/icon.png"
+[[mixins]]
+config="invarpaint-core.mixins.json"
+[[mixins]]
+config="invarpaint-stockbook.mixins.json"
+[[mixins]]
+config="invarpaint-tooltip.mixins.json"
+[[mixins]]
+config="invarpaint-pick.mixins.json"
+[[mixins]]
+config="invarpaint-stockbook.client.mixins.json"
+[[mixins]]
+config="invarpaint-neoforge.mixins.json"
+[[dependencies.invarpaint]]
+modId="neoforge"
+type="required"
+versionRange="[26.3.0.76,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.invarpaint]]
+modId="minecraft"
+type="required"
+versionRange="[26.3,26.4)"
+ordering="NONE"
+side="BOTH"

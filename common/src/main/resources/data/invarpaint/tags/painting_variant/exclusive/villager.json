@@ -1,0 +1,17 @@
+{
+	"values": [
+		{ "id": "minecraft:dennis", "required":false },
+		"minecraft:alban",
+		"minecraft:backyard",
+		"minecraft:baroque",
+		"minecraft:fern",
+		"minecraft:humble",
+		"minecraft:meditative",
+		"minecraft:plant",
+		"minecraft:prairie_ride",
+		"minecraft:pool",
+		"minecraft:creebet",
+		"minecraft:sunflowers",
+		"minecraft:unpacked"
+	]
+}
