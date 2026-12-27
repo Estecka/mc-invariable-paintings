@@ -1,66 +1,77 @@
-# Invariable Paintings
+# Invariable Paintings (+ Collector's Stockbook) — Minecraft 26.3
 
-## Overview
-Turns each painting variant into its own item. When a painting is broken, it will drop the variant-locked item instead of the blank one. No new item type was added to the game, variant-locked items work the same as the ones available in the vanilla creative menu.
+A port of **Invariable Paintings 4.0.4** and its addon
+**Collector's Stockbook 1.1.7**, both by **Estecka**, from Fabric
+Minecraft 26.1.2 to **Minecraft 26.3**, for **Fabric and NeoForge**,
+merged into a single mod.
 
-Empty paintings can no longer be placed, but filled ones can be found in various places.
+Thank you Estecka for these mods. This branch is a proposal: the goal
+is to keep the mod exactly as you developed it, with only the fixes
+required by Minecraft 26.3 and the added NeoForge version, so it can
+be reviewed, approved and published through your official pages
+(Modrinth / CurseForge) if you wish. No gameplay changes were made.
 
+## What the mod does
 
-### Environment:
-Core functionalities are **fully server-side**.
+- Turns each painting variant into its own item: breaking a painting
+  drops the variant-locked item instead of the blank one. Empty
+  paintings cannot be placed in survival; filled ones are obtained
+  through villager trades (master shepherd, wandering trader) and,
+  with the optional Patched dependency, loot tables.
+- Includes the Collector's Stockbook: a portable container holding up
+  to one stack of every painting variant, sorted by variant id, with
+  hover preview, search by title/size/id/author, and placeholders for
+  discovered variants. It also fits in a chiseled bookshelf.
+- Core features are server-side; the client side adds painting
+  tooltips, CIT item models and Ctrl-pick of a hung painting's variant
+  in creative mode.
 
-**Client-side is strictly optional,** containing only minor cosmetic changes to the tooltip.
-Vanilla clients only need a **[resource pack](https://modrinth.com/resourcepack/invarpaint-cit)** for CITs to work.
+## What was done in this port (2026-12-26)
 
-### Optional dependencies:
-- [Server-side] **[Patched](https://modrinth.com/mod/patched)** is needed in order to **add paintings to loot tables** without completely overwritting them. Without it, paintings will only be available via trading.
-- [Client-side] **[Variants-CIT](https://modrinth.com/mod/variants-cit)** is an alternative to vanilla CIT system. This mod is not required at all for painting CITs to work, but **it is helpful when working with modded paintings**: it uses a resource format that is less redundant than vanilla, and it handles missing models more gracefully.
+- Invariable Paintings and Collector's Stockbook merged into one mod
+  (Stockbook was previously a separate addon). Same mod id
+  (`invarpaint`), same item id (`invarpaint:stockbook`), same
+  packages, resources and EUPL-1.2 licence, for world/item
+  compatibility.
+- Ported from Fabric Minecraft 26.1.2 to Minecraft 26.3.
+- Added a NeoForge 26.3 version, which did not exist before. Shared
+  code lives in `common/` with no loader imports; `fabric/` and
+  `neoforge/` contain only the loader glue. No Architectury or other
+  extra runtime dependency for players (Fabric API on Fabric, as
+  before; Patched remains optional for loot tables).
+- Vanilla paintings checked: Minecraft 26.3 has the same 51 painting
+  variants as 26.1, so no new paintings had to be added.
+- Only the technical adaptations forced by 26.3 / NeoForge, e.g. the
+  loot/trade data format change (`modifier`/`type` instead of
+  `functions`/`function`, which otherwise silently made villagers
+  sell blank paintings), changed method signatures, SDL key codes
+  instead of GLFW, and NeoForge registration/event equivalents for
+  commands, creative tab, built-in packs and Ctrl-pick.
 
+## Versions
 
-## Obtaining paintings
-The built-in data packs contain several tags at `/data/invarpaint/tags/painting_variant/exclusive*.json`, which dictate where each variant can be found. Variants that are absent from the global exclusive tag can be found everywhere.
+Minecraft 26.3, Java 25, Fabric Loader 0.20.1,
+Fabric API 0.170.0+26.3, Loom 1.20-SNAPSHOT,
+NeoForge 26.3.0.119, ModDevGradle 2.0.151.
 
-### Trading
-Filled paintings can be bought from **Master Shepherds** and **Wandering Traders**. Shepherds no longer sell variantless paintings, but will now require one in their pricing.
+## Project layout
 
-The elemental paintings are exclusive to the Wandering Trader, and a few haphazardly chosen others are exclusive to the villagers.
-Modded paintings will be available to both by default.
+- `common/` — shared code and resources of both mods, no loader imports
+- `fabric/` — Fabric entrypoints, access widener, `fabric.mod.json`
+  (also declares `provides: invarpaint-stockbook`)
+- `neoforge/` — NeoForge entrypoint, access transformer,
+  `neoforge.mods.toml`, Ctrl-pick mixin
 
-### Looting
-This feature requires **[Patched](https://modrinth.com/mod/patched)**.
+## Status
 
-Filled paintings can be found inside many naturally generated chests, suspicious soils, and while fishing.
-Some paintings are exclusive to certain location; for example, the Wither painting can only be found in the nether.
-Modded paintings will be available in most locations by default.
+Both loaders compile cleanly; dedicated Fabric and NeoForge servers
+load the mod, enable the loot datapack automatically, generate a new
+world and stop cleanly. Client testing is in progress.
 
-The loot tables are provided as a built-in datapack which can be disabled. Without the datapack, all location-exclusive paintings will instead be available via trading.
+## Credits and licence
 
-## Inventory Icons
-### Pure vanilla
-The associated texture pack uses purely vanilla mechanics to display the correct painting, and requires no action be taken. However, this pack will only work for vanilla paintings; modded paintings will use a generic texture.
-
-### Vanilla clients with modded painting
-There are two ways to support modded paintings on vanilla clients:
-
-#### Stateless
-The vanilla format for CITs unfortunately needs all variants listed in a single monolithic file. In order to add custom painting textures, you will need to directly modify the provided resource pack, so that `/assets/minecraft/items/painting.json` references your custom models.
-
-#### `item_model` component
-This feature can be enabled with the command: `/invarpaint config server.item_model true`.
-
-This will set the `item_model` component of a variant to `<namespace>:painting/<path>`, based on the painting's ID. You can provide your own models in a separate pack, but painting variants with no custom model will show up as a missing models.
-
-### Non-vanilla clients with modded paintings.
-If keeping your clients vanilla is not a concern, an easier way to handle paintings is to have them install [Variants-CIT](https://modrinth.com/mod/variants-cit). You'll only need to provide custom textures at `/assets/<namespace>/textures/item/painting/<variant>.png`, and can do so in a separate pack. The provided pack is still required, as it contains the configuration file required to make this mod work with paintings.
-With this, painting variants that lack a custom texture will use a built-in generic texture.
-
-## Miscellaneous changes
-### Server-side
-- Creative players can pick a painting's variant by holding Ctrl.
-- Adds a new loot function `invarpaint:lock_variant_randomly`.
-- Placement of variant-locked paintings in tight spaces is more forgiving. (Vanilla would require targeting one specific block.)
-- Shows a warning when trying to place a painting in a space that is too small.
-- Fixes [MC-257133](https://bugs.mojang.com/browse/MC-257133), whereby failing to place a painting causes an inventory desync, causing the client to believe it has consummed the item.
-
-### Client-side
-- Slightly reworked the tooltip for painting items. The painting title appears in the item name, and the author appears on the same line as the size.
+**Estecka** is the sole creator of these mods (contributor: Andrew
+Grant), licence **EUPL-1.2** (see `LICENSE`). This branch only ports
+them to Minecraft 26.3 and merges them into one mod; port and merge
+by Gamma5oo and Frizz AI, 2026-12-26, based on Invariable Paintings
+commit `eaa26cc` and Collector's Stockbook commit `07db56b`.

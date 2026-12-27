@@ -1,0 +1,14 @@
+[{
+	"op": "add",
+	"path": "/pools/0/entries/-",
+	"value":
+	{
+		"type": "item",
+		"name": "minecraft:painting",
+		"weight": 4,
+		"modifier":[{
+			"type": "invarpaint:lock_variant_randomly",
+			"variants":["#invarpaint:exclusive/ruins"]
+		}]
+	}
+}]

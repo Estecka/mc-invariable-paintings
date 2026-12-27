@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "fr.estecka.invarpaint.core.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"DecorationItemMixin",
+		"PaintingEntityMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

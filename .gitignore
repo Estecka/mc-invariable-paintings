@@ -1,50 +1,8 @@
-# gradle
-
-.gradle/
 build/
-out/
-classes/
-
-# eclipse
-
-*.launch
-
-# idea
-
-.idea/
-*.iml
-*.ipr
-*.iws
-
-# vscode
-
-.settings/
-.vscode/
-bin/
-.classpath
-.factorypath
-.project
-
-# macos
-
-*.DS_Store
-
-# fabric
-
 run/
+.gradle/
+*.log
+originale/*
+!originale/LEGGIMI.md
 
-# java
-
-hs_err_*.log
-replay_*.log
-*.hprof
-*.jfr
-
-# Image Editing
-
-*.xcf
-*.psd
-*.psb
-
-*.bak
-*.zip
+libs/**/*.jar
